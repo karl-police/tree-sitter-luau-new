@@ -124,12 +124,18 @@
 <span class='function'>function</span> <span class='function'>func</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span> <span class='keyword'>return</span><span class='punctuation delimiter'>;</span> <span class='function'>end</span>
 <span class='function'>function</span> <span class='function'>func</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span><span class='punctuation delimiter'>:</span> <span class='punctuation bracket'>(</span><span class='type builtin'>number</span><span class='punctuation delimiter'>,</span> <span class='variable builtin'>...</span><span class='type builtin'>string</span><span class='punctuation bracket'>)</span> <span class='keyword'>return</span> <span class='number'>1</span><span class='punctuation delimiter'>,</span> <span class='string'>&quot;str&quot;</span> <span class='function'>end</span>
 
-<span class='attribute'>@</span><span class='attribute'>native</span>
+
+<span class='function'>function</span> <span class='function'>func</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span> <span class='function'>end</span>
+
+<span class='attribute'>@</span><span class='attribute'>native</span> <span class='function'>function</span> <span class='function'>func</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span> <span class='function'>end</span>
+
+<span class='attribute'>@[</span><span class='attribute'>native</span><span class='punctuation delimiter'>,</span> <span class='attribute'>deprecated</span> <span class='punctuation bracket'>{</span> <span class='variable'>reason</span> <span class='operator'>=</span> <span class='string'>&quot;test&quot;</span><span class='punctuation delimiter'>,</span> <span class='variable'>use</span> <span class='operator'>=</span> <span class='string'>&quot;foo()&quot;</span> <span class='punctuation bracket'>}</span><span class='attribute'>]</span>
 <span class='function'>function</span> <span class='function'>func</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span> <span class='function'>end</span>
 
 <span class='function'>function</span> <span class='function'>func</span><span class='punctuation bracket'>(</span><span class='keyword'>self</span><span class='punctuation bracket'>)</span> <span class='function'>end</span>
 
 <span class='function'>func</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span>
+<span class='variable'>foo</span><span class='punctuation delimiter'>.</span><span class='function'>func</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span>
 <span class='module'>string</span><span class='punctuation delimiter'>.</span>match<span class='punctuation bracket'>(</span><span class='string'>&quot;123&quot;</span><span class='punctuation delimiter'>,</span> <span class='string'>&quot;<span class='string'>%d+</span>&quot;</span><span class='punctuation bracket'>)</span>
 
 <span class='function'>func</span><span class='punctuation bracket'>&lt;</span><span class='punctuation bracket'>&lt;</span><span class='punctuation bracket'>&gt;</span><span class='punctuation bracket'>&gt;</span><span class='punctuation bracket'>(</span><span class='variable'>foo</span><span class='punctuation bracket'>)</span>
@@ -140,6 +146,10 @@
 <span class='keyword'>local</span> <span class='variable'>foo</span> <span class='operator'>=</span> <span class='variable'>func</span><span class='punctuation bracket'>&lt;</span><span class='punctuation bracket'>&lt;</span><span class='type'>Foo</span><span class='punctuation bracket'>&gt;</span><span class='punctuation bracket'>&gt;</span>
 <span class='variable'>foo</span><span class='punctuation bracket'>[</span><span class='string'>&quot;bar&quot;</span><span class='punctuation bracket'>]</span><span class='punctuation bracket'>&lt;</span><span class='punctuation bracket'>&lt;</span><span class='type'>Foo</span><span class='punctuation bracket'>&gt;</span><span class='punctuation bracket'>&gt;</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span>
 <span class='keyword'>local</span> <span class='variable'>foo</span> <span class='operator'>=</span> <span class='variable'>foo</span><span class='punctuation delimiter'>.</span><span class='property'>bar</span><span class='punctuation bracket'>&lt;</span><span class='punctuation bracket'>&lt;</span><span class='type'>Foo</span><span class='punctuation bracket'>&gt;</span><span class='punctuation bracket'>&gt;</span><span class='punctuation delimiter'>.</span><span class='property'>bar2</span>
+
+<span class='punctuation delimiter'>;</span><span class='punctuation bracket'>(</span><span class='function'>func</span><span class='punctuation bracket'>)</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span><span class='punctuation delimiter'>;</span>
+<span class='punctuation delimiter'>;</span><span class='punctuation bracket'>(</span><span class='function builtin'>print</span><span class='punctuation bracket'>)</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span><span class='punctuation delimiter'>;</span>
+<span class='punctuation delimiter'>;</span><span class='punctuation bracket'>(</span><span class='variable'>foo</span><span class='punctuation delimiter'>.</span><span class='property'>foo2</span><span class='punctuation delimiter'>.</span><span class='function'>func</span><span class='punctuation bracket'>)</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span><span class='punctuation delimiter'>;</span>
 
 
 <span class='keyword'>type</span> <span class='type'>Foo</span> <span class='operator'>=</span> <span class='string'>&quot;Bar&quot;</span>
@@ -159,12 +169,13 @@
 
 <span class='keyword'>export</span> <span class='comment'>--[[open]]</span> <span class='keyword'>class</span> <span class='variable'>CTest</span> <span class='comment'>--extends CBase</span>
     <span class='keyword'>public</span> <span class='property'>X</span><span class='punctuation delimiter'>:</span> <span class='type builtin'>number</span>
+    <span class='comment'>--private _privateField: number</span>
 
     <span class='function'>function</span> <span class='function'>new</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span>
 
     <span class='function'>end</span>
 
-    <span class='function'>function</span> <span class='function'>method1</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span> <span class='function builtin'>print</span><span class='punctuation bracket'>(</span><span class='keyword'>self</span><span class='punctuation bracket'>)</span> <span class='function'>end</span>
+    <span class='function'>function</span> <span class='function'>method1</span><span class='punctuation bracket'>(</span><span class='keyword'>self</span><span class='punctuation bracket'>)</span> <span class='function builtin'>print</span><span class='punctuation bracket'>(</span><span class='keyword'>self</span><span class='punctuation bracket'>)</span> <span class='function'>end</span>
 <span class='keyword'>end</span>
 
 class<span class='punctuation delimiter'>.</span><span class='function'>isinstance</span><span class='punctuation bracket'>(</span><span class='punctuation bracket'>)</span></code></pre>

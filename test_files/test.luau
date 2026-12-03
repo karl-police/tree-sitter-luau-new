@@ -85,12 +85,18 @@ function func(p1: number, ...) return end
 function func() return; end
 function func(): (number, ...string) return 1, "str" end
 
-@native
+
+function func() end
+
+@native function func() end
+
+@[native, deprecated { reason = "test", use = "foo()" }]
 function func() end
 
 function func(self) end
 
 func()
+foo.func()
 string.match("123", "%d+")
 
 func<<>>(foo)
@@ -101,6 +107,10 @@ local foo = func<<string>>() < 5
 local foo = func<<Foo>>
 foo["bar"]<<Foo>>()
 local foo = foo.bar<<Foo>>.bar2
+
+;(func)();
+;(print)();
+;(foo.foo2.func)();
 
 
 type Foo = "Bar"
@@ -120,12 +130,13 @@ type Foo = { x: number, y: string, } -- trailing
 
 export --[[open]] class CTest --extends CBase
     public X: number
+    --private _privateField: number
 
     function new()
 
     end
 
-    function method1() print(self) end
+    function method1(self) print(self) end
 end
 
 class.isinstance()
